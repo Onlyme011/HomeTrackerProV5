@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🏠 Home Tracker Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --accent-purple: #9333ea;
+            --accent-cyan: #06b6d4;
+            --accent-amber: #f59e0b;
+            --accent-emerald: #10b981;
+            --bg-color: #f9fafb;
+            --bg-secondary: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border-normal: #e2e8f0;
+            --border-selected: #6366f1;
+            --input-bg: #f8fafc;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --radius-xs: 4px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 9999px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-7: 28px;
+            --space-8: 32px;
+            --space-9: 36px;
+            --space-10: 40px;
+            --house-color: #6366f1;
+            --house-roof: #4338ca;
+            --house-door: #4f46e5;
+            --house-window: #a78bfa;
+            --house-chimney: #3730a3;
+            --house-smoke: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --bg-secondary: #1e293b;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --border-normal: #334155;
+            --border-selected: #818cf8;
+            --input-bg: #0f172a;
+            --house-color: #818cf8;
+            --house-roof: #6d28d9;
+            --house-door: #7c3aed;
+            --house-window: #8b5cf6;
+            --house-chimney: #5b21b6;
+            --house-smoke: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            transition: var(--transition);
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 var(--space-3);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(8px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(-5deg) rotateY(10deg); }
+            50% { transform: translateY(-4px) rotateX(-5deg) rotateY(10deg); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+        
+        @keyframes drop-shadow {
+            0% { filter: drop-shadow(0 0 0 rgba(99, 102, 241, 0.3)); }
+            100% { filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3)); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        
+        .animate-out {
+            animation: fadeOut 0.2s ease forwards;
+        }
+        
+        .animate-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .animate-drop-shadow {
+            animation: drop-shadow 0.6s infinite alternate;
+        }
+        
+        /* Realistic House Model */
+        .house-container {
+            width: 140px;
+            height: 120px;
+            position: relative;
+            margin: 24px auto;
+            perspective: 1000px;
+            animation: float 3s infinite ease-in-out;
+            transform: rotateX(-5deg) rotateY(15deg);
+            transform-style: preserve-3d;
+        }
+        
+        .h-roof-container {
+            position: absolute;
+            bottom: 65px;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            transform-style: preserve-3d;
+        }
+        
+        .h-front {
+            position: absolute;
+            bottom: 0;
+            width: 70px;
+            height: 60px;
+            background: var(--house-color);
+            border: 1.5px solid var(--border-normal);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .h-side {
+            position: absolute;
+            bottom: 0;
+            left: 70px;
+            width: 50px;
+            height: 60px;
+            background: var(--primary-dark);
+            border: 1.5px solid var(--border-normal);
+            transform-origin: left;
+            transform: rotateY(-90deg);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            box-shadow: -2px 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .h-roof-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 40px solid var(--house-roof);
+            transform-origin: bottom center;
+        }
+        
+        .h-roof-side {
+            position: absolute;
+            bottom: 0;
+            left: 35px;
+            width: 60px;
+            height: 56px;
+            background: var(--house-roof);
+            border: 1.5px solid var(--border-normal);
+            transform: rotateX(45deg) rotateY(-30deg) skewX(-15deg);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            box-shadow: -1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .h-door {
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            width: 20px;
+            height: 30px;
+            background: var(--house-door);
+            border: 1.5px solid var(--border-normal);
+            border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .h-door-knob {
+            position: absolute;
+            right: 4px;
+            top: 15px;
+            width: 3px;
+            height: 3px;
+            background: #FFD700;
+            border-radius: var(--radius-full);
+            border: 0.5px solid #D4AF37;
+        }
+        
+        .h-window {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 12px;
+            height: 12px;
+            background: var(--house-window);
+            border: 1.5px solid var(--border-normal);
+            border-radius: var(--radius-xs);
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        .h-window-cross {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .h-window-cross::before,
+        .h-window-cross::after {
+            content: '';
+            position: absolute;
+            background: var(--border-normal);
+        }
+        
+        .h-window-cross::before {
+            width: 100%;
+            height: 1px;
+        }
+        
+        .h-window-cross::after {
+            width: 1px;
+            height: 100%;
+        }
+        
+        .h-chimney {
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            width: 8px;
+            height: 20px;
+            background: var(--house-chimney);
+            border: 1.5px solid var(--border-normal);
+            transform: rotateX(45deg) rotateY(-30deg) skewX(-15deg);
+            border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+            box-shadow: -1px 1px 3px rgba(0,0,0,0.15);
+        }
+        
+        .h-smoke {
+            position: absolute;
+            top: -25px;
+            left: 15px;
+            width: 12px;
+            height: 12px;
+            background: var(--house-smoke);
+            border-radius: 50%;
+            opacity: 0.7;
+            box-shadow: 0 0 5px rgba(255,255,255,0.5);
+            animation: floatSmoke 3s infinite ease-in-out;
+        }
+        
+        @keyframes floatSmoke {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-10px); opacity: 0.3; }
+        }
+        
+        /* Auth Styles */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 95vh;
+            padding: var(--space-4);
+            position: relative;
+        }
+        
+        .login-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: var(--space-2) 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            letter-spacing: -0.5px;
+        }
+        
+        .login-subtitle {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-sub);
+            margin-bottom: var(--space-7);
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .version-label {
+            position: absolute;
+            bottom: var(--space-4);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            opacity: 0.7;
+        }
+        
+        .app-description {
+            max-width: 400px;
+            margin: var(--space-4) 0 var(--space-8);
+            color: var(--text-sub);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        
+        .app-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-2);
+            margin: var(--space-5) 0;
+        }
+        
+        .feature-badge {
+            background: var(--input-bg);
+            color: var(--primary);
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+        
+        .feature-badge i {
+            font-size: 0.8rem;
+        }
+        
+        /* Grid & Cards System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            padding: var(--space-3) 0 var(--space-8);
+        }
+        
+        body.compact-mode .grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+        }
+        
+        body.compact-mode .card {
+            padding: var(--space-3);
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            text-align: center;
+            position: relative;
+            cursor: grab;
+            border: 1px solid var(--border-normal);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 160px;
+        }
+        
+        .card:active {
+            cursor: grabbing;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-selected);
+        }
+        
+        .card.locked::before {
+            content: "🔒";
+            position: absolute;
+            top: var(--space-2);
+            right: var(--space-2);
+            font-size: 0.9rem;
+            z-index: 2;
+            background: var(--card-bg);
+            border-radius: var(--radius-full);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-normal);
+        }
+        
+        .card-options {
+            position: absolute;
+            top: var(--space-2);
+            left: var(--space-2);
+            cursor: pointer;
+            color: var(--text-sub);
+            font-size: 1.2rem;
+            z-index: 10;
+            background: var(--card-bg);
+            border-radius: var(--radius-full);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-normal);
+            transition: var(--transition);
+        }
+        
+        .card-options:hover {
+            color: var(--primary);
+            background: var(--input-bg);
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin: var(--space-2) 0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            margin: var(--space-2) 0;
+            border: 1px solid var(--border-normal);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin: var(--space-2) 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+        
+        .card-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            margin-top: var(--space-1);
+        }
+        
+        .card-badge {
+            position: absolute;
+            bottom: var(--space-3);
+            right: var(--space-3);
+            font-size: 0.75rem;
+            background: var(--primary);
+            color: white;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-full);
+            font-weight: 500;
+        }
+        
+        .card-price {
+            font-weight: 700;
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-top: var(--space-1);
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-3);
+            margin-top: var(--space-1);
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+        
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: var(--space-2);
+            padding: 0 var(--space-2) var(--space-4);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-btn {
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-normal);
+            background: var(--card-bg);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .filter-btn:hover {
+            background: var(--input-bg);
+            border-color: var(--primary);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Header & Navigation */
+        header {
+            padding: var(--space-3) var(--space-2) var(--space-2);
+            position: sticky;
+            top: 0;
+            background: var(--bg-color);
+            z-index: 100;
+            border-bottom: 1px solid var(--border-normal);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .back-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-normal);
+            border-radius: var(--radius-md);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .back-btn:hover {
+            background: var(--input-bg);
+            transform: translateX(-3px);
+            border-color: var(--primary);
+        }
+        
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-top: var(--space-3);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--space-2) var(--space-5) var(--space-2) var(--space-3);
+            border-radius: var(--radius-full);
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-normal);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: var(--space-3);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-sub);
+            font-size: 1rem;
+        }
+        
+        .voice-btn {
+            position: absolute;
+            right: var(--space-3);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .voice-btn:hover {
+            transform: translateY(-50%) scale(1.15);
+        }
+        
+        .voice-btn.listening {
+            color: var(--secondary);
+            animation: pulse 1.5s infinite;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s ease;
+        }
+        
+        .modal {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            width: 92%;
+            max-width: 420px;
+            border: 1px solid var(--border-normal);
+            box-shadow: var(--shadow-xl);
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            animation: modalSlideUp 0.4s ease forwards;
+        }
+        
+        @keyframes modalSlideUp {
+            to { transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+            padding-bottom: var(--space-3);
+            border-bottom: 1px solid var(--border-normal);
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-sub);
+            cursor: pointer;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            border: 1px solid var(--border-normal);
+        }
+        
+        .modal-close:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+        }
+        
+        /* Input Fields */
+        .input-group {
+            margin-bottom: var(--space-4);
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: var(--space-1);
+            font-weight: 500;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-normal);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: var(--space-3);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 2;
+        }
+        
+        .toggle-password:hover {
+            color: var(--primary);
+        }
+        
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-normal);
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border-color: var(--border-normal);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--card-bg);
+            border-color: var(--primary);
+        }
+        
+        .btn-accent {
+            background: var(--accent-purple);
+            color: white;
+            border-color: var(--accent-purple);
+        }
+        
+        .btn-accent:hover {
+            background: #7e22ce;
+            border-color: #7e22ce;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-top: var(--space-3);
+        }
+        
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-normal);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-icon:hover {
+            background: var(--input-bg);
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+        
+        .btn-icon.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Navigation Bar */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-normal);
+            display: flex;
+            justify-content: space-around;
+            padding: var(--space-1) 0;
+            z-index: 200;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: var(--space-1) var(--space-2);
+            transition: var(--transition);
+            gap: var(--space-1);
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            transform: translateY(-1px);
+            border-top: 2px solid var(--primary);
+        }
+        
+        .nav-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 100px; /* Properly positioned to avoid nav bar overlap */
+            right: var(--space-4);
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+            font-size: 1.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+        
+        .fab:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.5);
+        }
+        
+        .fab:active {
+            transform: scale(0.95) rotate(5deg);
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-main);
+            color: white;
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 3000;
+            transition: var(--transition);
+            max-width: 85%;
+            text-align: center;
+            opacity: 0;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.hide {
+            transform: translateX(-50%) translateY(100px);
+            opacity: 0;
+        }
+        
+        .toast.success {
+            background: var(--success);
+        }
+        
+        .toast.warning {
+            background: var(--warning);
+        }
+        
+        .toast.error {
+            background: var(--danger);
+        }
+        
+        .toast.info {
+            background: var(--accent-cyan);
+        }
+        
+        .toast.purple {
+            background: var(--accent-purple);
+        }
+        
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+        
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-normal);
+            transition: var(--transition);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-normal);
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 2px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+        
+        /* Drag & Drop */
+        .card.dragging {
+            opacity: 0.8;
+            transform: scale(1.05);
+            z-index: 100;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .card.over {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+        
+        #drag-overlay {
+            background: rgba(0,0,0,0.05);
+        }
+        
+        /* QR Code */
+        .qr-container {
+            text-align: center;
+            padding: var(--space-3);
+        }
+        
+        .qr-canvas {
+            display: inline-block;
+            background: white;
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            margin: var(--space-4) auto;
+            box-shadow: var(--shadow-lg);
+            max-width: 250px;
+            border: 1px solid var(--border-normal);
+        }
+        
+        .qr-actions {
+            display: flex;
+            gap: var(--space-3);
+            justify-content: center;
+            margin-top: var(--space-4);
+        }
+        
+        /* Settings */
+        .settings-section {
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-5);
+            border-bottom: 1px solid var(--border-normal);
+        }
+        
+        .settings-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .settings-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .settings-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            border: 1px solid var(--border-normal);
+            transition: var(--transition);
+        }
+        
+        .settings-item:hover {
+            border-color: var(--primary);
+        }
+        
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-1);
+        }
+        
+        .settings-label {
+            font-weight: 500;
+        }
+        
+        .settings-description {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-top: var(--space-1);
+        }
+        
+        /* Color Picker */
+        .color-picker {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-top: var(--space-2);
+        }
+        
+        .color-option {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--border-normal);
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        /* Sync Status */
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-top: var(--space-2);
+        }
+        
+        .sync-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: var(--success);
+        }
+        
+        .sync-indicator.syncing {
+            background: var(--warning);
+            animation: pulse 2s infinite;
+        }
+        
+        .sync-indicator.error {
+            background: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="container"></div>
+    <div id="toast" class="toast"></div>
+    <div id="drag-overlay" style="position: fixed; inset: 0; z-index: 1500; display: none;"></div>
+    
+    <script>
+        // State Management
+        let state = {
+            user: null,
+            view: 'home', // home, search, stats, settings
+            authMode: 'login', // login, register
+            path: [],
+            houses: [],
+            searchQuery: '',
+            globalSearchQuery: '',
+            searchFilter: 'all',
+            darkMode: false,
+            compactMode: false,
+            tempPhoto: null,
+            draggedItem: null,
+            dragStartY: 0,
+            dragActive: false,
+            version: 'v5.0',
+            stayLoggedIn: false,
+            lastModifiedVisible: true,
+            categoryTagsVisible: true,
+            priceVisible: true,
+            hapticsEnabled: true,
+            autoSort: 'none', // none, alpha, recentUsed, recentCreated
+            searchHistory: [],
+            customHouseColor: '#6366f1',
+            customHouseRoofColor: '#4338ca',
+            cloudSyncEnabled: false,
+            cloudSyncStatus: 'offline',
+            sharingToken: null,
+            voiceCommandsEnabled: true,
+            animationSpeed: 'normal', // slow, normal, fast
+            theme: 'system', // light, dark, system
+            backupFrequency: 'manual', // manual, daily, weekly
+            lastBackup: null,
+            itemConditionTracking: true,
+            warrantyTracking: false,
+            locationTracking: false,
+            customFields: [],
+            sharedItems: [],
+            lastSyncTime: null,
+            qrScannerActive: false,
+            cameraStream: null,
+            lastUnlockedPath: null,
+            lastUnlockedTime: null,
+            passwordAttempts: 0,
+            lockoutTime: 0,
+            dragStartTime: 0,
+            customIcons: {
+                'house': '🏠',
+                'room': '🚪',
+                'furniture': '🛋️',
+                'drawer': '🗄️',
+                'item': '📦',
+                'subitem': '🔹'
+            },
+            customTags: [],
+            barcodeEnabled: true,
+            voiceControlEnabled: true,
+            itemHistory: {},
+            photoGalleries: {},
+            itemLocations: {},
+            currency: 'USD',
+            customCurrencies: ['USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'CNY'],
+            language: 'en',
+            languages: ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'ja', 'ko', 'zh'],
+            barcodeFormats: ['CODE128', 'EAN13', 'UPC', 'ITF', 'MSI'],
+            currentBarcodeFormat: 'CODE128',
+            themeColors: {
+                'purple': ['#6366f1', '#8b5cf6', '#a78bfa'],
+                'blue': ['#3b82f6', '#60a5fa', '#93c5fd'],
+                'green': ['#10b981', '#34d399', '#6ee7b7'],
+                'amber': ['#f59e0b', '#fbbf24', '#fcd34d'],
+                'rose': ['#f43f5e', '#fb7185', '#fda4af']
+            },
+            currentThemeColor: 'purple'
+        };
+
+        // DOM Elements
+        const appElement = document.getElementById('app');
+        const toastElement = document.getElementById('toast');
+        const dragOverlay = document.getElementById('drag-overlay');
+
+        // Initialize the app
+        function initApp() {
+            // Load saved preferences first
+            loadPreferences();
+            
+            // Apply theme immediately
+            applyTheme();
+            
+            // Check for auto-login
+            checkAutoLogin();
+            
+            // Render the app
+            render();
+            
+            // Update favicon based on theme
+            updateFavicon();
+        }
+
+        // Preferences Management
+        function loadPreferences() {
+            const savedPrefs = JSON.parse(localStorage.getItem('ht_preferences_v5') || '{}');
+            Object.assign(state, {
+                darkMode: savedPrefs.darkMode !== undefined ? savedPrefs.darkMode : state.darkMode,
+                compactMode: savedPrefs.compactMode !== undefined ? savedPrefs.compactMode : state.compactMode,
+                lastModifiedVisible: savedPrefs.lastModifiedVisible !== undefined ? savedPrefs.lastModifiedVisible : state.lastModifiedVisible,
+                categoryTagsVisible: savedPrefs.categoryTagsVisible !== undefined ? savedPrefs.categoryTagsVisible : state.categoryTagsVisible,
+                priceVisible: savedPrefs.priceVisible !== undefined ? savedPrefs.priceVisible : state.priceVisible,
+                hapticsEnabled: savedPrefs.hapticsEnabled !== undefined ? savedPrefs.hapticsEnabled : state.hapticsEnabled,
+                autoSort: savedPrefs.autoSort || state.autoSort,
+                customHouseColor: savedPrefs.customHouseColor || state.customHouseColor,
+                customHouseRoofColor: savedPrefs.customHouseRoofColor || state.customHouseRoofColor,
+                theme: savedPrefs.theme || state.theme,
+                currentThemeColor: savedPrefs.currentThemeColor || state.currentThemeColor,
+            });
+            
+            // Apply animation speed
+            document.documentElement.style.setProperty('--transition', `all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1)`);
+            
+            // Apply house colors
+            document.documentElement.style.setProperty('--house-color', state.customHouseColor);
+            document.documentElement.style.setProperty('--house-roof', state.customHouseRoofColor);
+            
+            // Apply theme colors
+            applyThemeColors();
+        }
+
+        function applyThemeColors() {
+            const colors = state.themeColors[state.currentThemeColor] || state.themeColors.purple;
+            document.documentElement.style.setProperty('--primary', colors[0]);
+            document.documentElement.style.setProperty('--primary-dark', colors[1]);
+            document.documentElement.style.setProperty('--primary-light', colors[2]);
+        }
+
+        function savePreferences() {
+            const prefs = {
+                darkMode: state.darkMode,
+                compactMode: state.compactMode,
+                lastModifiedVisible: state.lastModifiedVisible,
+                categoryTagsVisible: state.categoryTagsVisible,
+                priceVisible: state.priceVisible,
+                hapticsEnabled: state.hapticsEnabled,
+                autoSort: state.autoSort,
+                customHouseColor: state.customHouseColor,
+                customHouseRoofColor: state.customHouseRoofColor,
+                theme: state.theme,
+                currentThemeColor: state.currentThemeColor,
+            };
+            localStorage.setItem('ht_preferences_v5', JSON.stringify(prefs));
+            
+            // Update favicon based on theme
+            updateFavicon();
+        }
+
+        // Theme Management
+        function applyTheme() {
+            if (state.theme === 'system') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.body.classList.toggle('dark-mode', prefersDark);
+                state.darkMode = prefersDark;
+            } else {
+                document.body.classList.toggle('dark-mode', state.theme === 'dark');
+                state.darkMode = state.theme === 'dark';
+            }
+        }
+
+        function updateFavicon() {
+            const isDark = document.body.classList.contains('dark-mode');
+            const iconColor = isDark ? 'white' : '#1A1A2E';
+            const bgColor = isDark ? '#1E1D2D' : '#FFFFFF';
+            const favicon = document.querySelector('link[rel="icon"]');
+            if (favicon) {
+                favicon.href = `image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='${bgColor}'/><text x='50' y='65' font-size='65' text-anchor='middle' fill='${iconColor}'>🏠</text></svg>`;
+            }
+        }
+
+        // User Authentication
+        const getRegistry = () => JSON.parse(localStorage.getItem('ht_registry_v5') || '{}');
+        const saveRegistry = (registry) => localStorage.setItem('ht_registry_v5', JSON.stringify(registry));
+        
+        // Data Management Functions
+        function saveData() {
+            if (!state.user) return;
+            
+            const data = {
+                houses: state.houses,
+                darkMode: state.darkMode,
+                compactMode: state.compactMode,
+                lastModifiedVisible: state.lastModifiedVisible,
+                categoryTagsVisible: state.categoryTagsVisible,
+                priceVisible: state.priceVisible,
+                hapticsEnabled: state.hapticsEnabled,
+                autoSort: state.autoSort,
+                searchHistory: state.searchHistory,
+                customHouseColor: state.customHouseColor,
+                customHouseRoofColor: state.customHouseRoofColor,
+                cloudSyncEnabled: state.cloudSyncEnabled,
+                cloudSyncStatus: state.cloudSyncStatus,
+                lastSync: state.lastSync,
+                customFields: state.customFields,
+                sharedItems: state.sharedItems,
+                customIcons: state.customIcons,
+                customTags: state.customTags,
+                itemHistory: state.itemHistory,
+                photoGalleries: state.photoGalleries,
+                itemLocations: state.itemLocations,
+                currency: state.currency,
+                language: state.language,
+                currentBarcodeFormat: state.currentBarcodeFormat,
+                currentThemeColor: state.currentThemeColor
+            };
+            
+            localStorage.setItem(`ht_data_v5_${state.user}`, JSON.stringify(data));
+            
+            // Handle auto-login
+            if (state.stayLoggedIn) {
+                localStorage.setItem('ht_active_user_v5', state.user);
+                localStorage.setItem('ht_login_expiry_v5', Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days
+            } else {
+                localStorage.removeItem('ht_active_user_v5');
+                localStorage.removeItem('ht_login_expiry_v5');
+            }
+        }
+        
+        function loadData() {
+            if (!state.user) return;
+            
+            const data = JSON.parse(localStorage.getItem(`ht_data_v5_${state.user}`) || '{}');
+            state.houses = data.houses || [];
+            state.darkMode = data.darkMode || false;
+            state.compactMode = data.compactMode || false;
+            state.lastModifiedVisible = data.lastModifiedVisible !== false;
+            state.categoryTagsVisible = data.categoryTagsVisible !== false;
+            state.priceVisible = data.priceVisible !== false;
+            state.hapticsEnabled = data.hapticsEnabled !== false;
+            state.autoSort = data.autoSort || 'none';
+            state.searchHistory = data.searchHistory || [];
+            state.customHouseColor = data.customHouseColor || '#6366f1';
+            state.customHouseRoofColor = data.customHouseRoofColor || '#4338ca';
+            state.cloudSyncEnabled = data.cloudSyncEnabled || false;
+            state.cloudSyncStatus = data.cloudSyncStatus || 'offline';
+            state.lastSync = data.lastSync || null;
+            state.customFields = data.customFields || [];
+            state.sharedItems = data.sharedItems || [];
+            state.customIcons = data.customIcons || state.customIcons;
+            state.customTags = data.customTags || [];
+            state.itemHistory = data.itemHistory || {};
+            state.photoGalleries = data.photoGalleries || {};
+            state.itemLocations = data.itemLocations || {};
+            state.currency = data.currency || 'USD';
+            state.language = data.language || 'en';
+            state.currentBarcodeFormat = data.currentBarcodeFormat || 'CODE128';
+            state.currentThemeColor = data.currentThemeColor || 'purple';
+            
+            // Apply theme
+            document.body.classList.toggle('dark-mode', state.darkMode);
+            document.body.classList.toggle('compact-mode', state.compactMode);
+            
+            // Apply custom house colors
+            document.documentElement.style.setProperty('--house-color', state.customHouseColor);
+            document.documentElement.style.setProperty('--house-roof', state.customHouseRoofColor);
+            
+            // Apply theme colors
+            applyThemeColors();
+        }
+        
+        function checkAutoLogin() {
+            const activeUser = localStorage.getItem('ht_active_user_v5');
+            const expiry = localStorage.getItem('ht_login_expiry_v5');
+            
+            if (activeUser && expiry && Date.now() < parseInt(expiry)) {
+                state.user = activeUser;
+                loadData();
+            }
+        }
+
+        // Navigation Functions
+        function getList() {
+            let list = state.houses;
+            
+            state.path.forEach(step => {
+                const current = list.find(item => item.id === step.id);
+                if (!current) return [];
+                
+                switch(step.type) {
+                    case 'house':
+                        list = current.rooms || (current.rooms = []);
+                        break;
+                    case 'room':
+                        list = current.furniture || (current.furniture = []);
+                        break;
+                    case 'furniture':
+                        list = current.drawers || (current.drawers = []);
+                        break;
+                    case 'drawer':
+                        list = current.items || (current.items = []);
+                        break;
+                    case 'item':
+                        list = current.subItems || (current.subItems = []);
+                        break;
+                    default:
+                        list = [];
+                }
+            });
+            
+            return list;
+        }
+        
+        function getType(level) {
+            const types = ['house', 'room', 'furniture', 'drawer', 'item', 'subitem'];
+            return types[level] || 'unknown';
+        }
+        
+        function getIcon(level) {
+            return state.customIcons[getType(level)] || '🏠';
+        }
+        
+        function navigateTo(id, name) {
+            const currentLevel = state.path.length;
+            const nextType = getType(currentLevel);
+            
+            // Items and sub-items open edit modal instead of navigating
+            if (currentLevel >= 4) {
+                openEdit(id);
+                return;
+            }
+            
+            state.path.push({ id, name, type: nextType });
+            render();
+        }
+
+        function goHome() {
+            state.path = [];
+            state.view = 'home';
+            state.searchQuery = '';
+            state.globalSearchQuery = '';
+            render();
+        }
+        
+        // Toast Notification System
+        function showToast(message, type = 'info', duration = 3000) {
+            toastElement.textContent = message;
+            toastElement.className = `toast ${type}`;
+            toastElement.classList.add('show');
+            
+            // Haptic feedback
+            if (state.hapticsEnabled && navigator.vibrate) {
+                if (type === 'success') navigator.vibrate(50);
+                else if (type === 'error') navigator.vibrate([100, 50, 100]);
+                else if (type === 'warning') navigator.vibrate(100);
+                else if (type === 'info') navigator.vibrate(30);
+            }
+            
+            // Auto hide after duration
+            setTimeout(() => {
+                toastElement.classList.add('hide');
+                setTimeout(() => {
+                    toastElement.classList.remove('show', 'hide');
+                }, 300);
+            }, duration);
+        }
+
+        // Password Visibility Toggle
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            
+            const icon = input.parentElement.querySelector('.toggle-password i');
+            if (!icon) return;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+        
+        // Password Unlock System
+        function checkLock(id, name, lockCode) {
+            const item = findItemById(state.houses, id);
+            if (!item || !item.lock || !lockCode) {
+                navigateTo(id, name);
+                return;
+            }
+            
+            showPasswordModal(item, () => {
+                navigateTo(id, name);
+                showToast("✅ Access granted!", "success");
+            });
+        }
+        
+        function showPasswordModal(item, onSuccess) {
+            const modalHTML = `
+                <div class="modal-overlay" id="password-modal">
+                    <div class="modal animate-in">
+                        <div class="modal-header">
+                            <h2 class="modal-title">🔒 Unlock: ${item.name}</h2>
+                            <button class="modal-close" onclick="document.getElementById('password-modal').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <p style="margin-bottom: var(--space-4); color: var(--text-sub);">
+                            Enter the password to access this secured area.
+                        </p>
+                        
+                        <div class="input-group" style="position:relative;">
+                            <label class="input-label">Password</label>
+                            <input type="password" id="unlock-password" class="input-field" placeholder="Enter password" autofocus>
+                            <button class="toggle-password" type="button" onclick="togglePasswordVisibility('unlock-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="verifyPassword('${item.id}', ${onSuccess})">
+                            <i class="fas fa-unlock"></i> Unlock
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add enter key support
+            document.getElementById('unlock-password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    verifyPassword(item.id, onSuccess);
+                }
+            });
+        }
+        
+        function verifyPassword(itemId, onSuccess) {
+            const password = document.getElementById('unlock-password').value;
+            const item = findItemById(state.houses, itemId);
+            
+            if (item && item.lock === password) {
+                // Update last accessed time
+                item.lastAccessed = Date.now();
+                saveData();
+                
+                // Close modal
+                const modal = document.getElementById('password-modal');
+                if (modal) modal.remove();
+                
+                // Execute callback
+                if (typeof onSuccess === 'function') {
+                    onSuccess();
+                } else if (typeof onSuccess === 'string') {
+                    eval(onSuccess);
+                }
+            } else {
+                showToast("❌ Incorrect password. Please try again.", "error", 3000);
+                document.getElementById('unlock-password').classList.add('error');
+            }
+        }
+        
+        function findItemById(items, id) {
+            for (const item of items) {
+                if (item.id === id) return item;
+                
+                // Check nested items
+                for (const key of ['rooms', 'furniture', 'drawers', 'items', 'subItems']) {
+                    if (item[key] && Array.isArray(item[key])) {
+                        const found = findItemById(item[key], id);
+                        if (found) return found;
+                    }
+                }
+            }
+            return null;
+        }
+        
+        // QR Code System
+        function generateQRForItem(itemId) {
+            const item = findItemById(state.houses, itemId);
+            if (!item) {
+                showToast("❌ Item not found", "error");
+                return;
+            }
+            
+            const path = [];
+            function findPath(items, targetId, currentPath = []) {
+                for (let i of items) {
+                    const type = getType(currentPath.length);
+                    const newPath = [...currentPath, {id: i.id, name: i.name, type: type}];
+                    
+                    if (i.id === targetId) {
+                        path.push(...newPath);
+                        return true;
+                    }
+                    
+                    for (let key of ['rooms', 'furniture', 'drawers', 'items', 'subItems']) {
+                        if (i[key] && i[key].length && findPath(i[key], targetId, newPath)) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+            
+            findPath(state.houses, itemId);
+            
+            if (path.length === 0) {
+                showToast("❌ Could not generate path for QR code", "error");
+                return;
+            }
+            
+            // Create QR code data
+            const qrData = {
+                path: path,
+                itemId: itemId,
+                appName: "HomeTrackerPro",
+                version: state.version,
+                timestamp: Date.now()
+            };
+            
+            // Show QR code modal
+            showQRModal(item, qrData);
+        }
+        
+        function showQRModal(item, qrData) {
+            const qrHTML = `
+                <div class="modal-overlay" id="qr-modal">
+                    <div class="modal animate-in">
+                        <div class="modal-header">
+                            <h2 class="modal-title"><i class="fas fa-qrcode"></i> QR Code: ${item.name}</h2>
+                            <button class="modal-close" onclick="document.getElementById('qr-modal').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="qr-container">
+                            <div id="qr-canvas" class="qr-canvas"></div>
+                            
+                            <p style="margin:var(--space-4) 0; color:var(--text-sub);">
+                                Scan this QR code to quickly navigate to "${item.name}" on any device.
+                            </p>
+                            
+                            <p style="font-size:0.8rem; color:var(--text-sub); background:var(--input-bg); padding:var(--space-2); border-radius:var(--radius-md); margin:var(--space-3) 0;">
+                                <i class="fas fa-info-circle" style="margin-right:var(--space-1);"></i>
+                                QR codes work best when deployed on a web server. For local testing, they may not scan properly.
+                            </p>
+                            
+                            <div class="qr-actions">
+                                <button class="btn btn-secondary" onclick="downloadQR('${JSON.stringify(qrData)}')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                                <button class="btn btn-primary" onclick="shareQR('${JSON.stringify(qrData)}')">
+                                    <i class="fas fa-share-alt"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', qrHTML);
+            
+            // Generate QR code after modal is added to DOM
+            setTimeout(() => {
+                const canvas = document.getElementById('qr-canvas');
+                if (canvas) {
+                    QRCode.toCanvas(canvas, JSON.stringify(qrData), {
+                        width: 200,
+                        margin: 2
+                    }, function (error) {
+                        if (error) {
+                            console.error('QR code generation error:', error);
+                            canvas.innerHTML = `<div style="color:var(--danger); padding:var(--space-3);">❌ QR generation failed</div>`;
+                        }
+                    });
+                }
+            }, 100);
+        }
+        
+        function downloadQR(qrData) {
+            const canvas = document.querySelector('#qr-modal canvas');
+            if (!canvas) {
+                showToast("❌ QR code not found", "error");
+                return;
+            }
+            
+            try {
+                const link = document.createElement('a');
+                link.download = `home-tracker-qr-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showToast("✅ QR code downloaded successfully!", "success");
+            } catch (error) {
+                console.error('Download error:', error);
+                showToast("❌ Failed to download QR code", "error");
+            }
+        }
+        
+        function shareQR(qrData) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Home Tracker QR Code',
+                    text: `QR code for ${JSON.parse(qrData).path[JSON.parse(qrData).path.length - 1].name}`,
+                    url: window.location.href
+                }).then(() => {
+                    showToast("✅ QR code shared successfully!", "success");
+                }).catch(error => {
+                    console.log('Share cancelled:', error);
+                });
+            } else {
+                showToast("📱 QR code sharing is available on mobile devices", "info");
+            }
+        }
+        
+        // Drag and Drop System - FIXED VERSION
+        function setupDragAndDrop() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.setAttribute('draggable', 'true');
+                
+                // Add event listeners
+                card.addEventListener('dragstart', handleDragStart);
+                card.addEventListener('dragover', handleDragOver);
+                card.addEventListener('dragleave', handleDragLeave);
+                card.addEventListener('drop', handleDrop);
+                card.addEventListener('touchstart', handleTouchStart);
+                card.addEventListener('touchmove', handleTouchMove);
+                card.addEventListener('touchend', handleTouchEnd);
+            });
+        }
+
+        function handleDragStart(e) {
+            const card = e.target.closest('.card');
+            if (!card) return;
+            
+            const itemId = card.getAttribute('data-id');
+            state.draggedItem = itemId;
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', itemId);
+            
+            // Visual feedback
+            card.style.opacity = '0.6';
+            card.classList.add('dragging');
+            
+            // Haptic feedback for drag start
+            if (state.hapticsEnabled && navigator.vibrate) {
+                navigator.vibrate(20);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            
+            const card = e.target.closest('.card');
+            if (!card || card.getAttribute('data-id') === state.draggedItem) return;
+            
+            // Visual feedback for drop target
+            card.classList.add('over');
+        }
+
+        function handleDragLeave(e) {
+            const card = e.target.closest('.card');
+            if (!card) return;
+            
+            card.classList.remove('over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const card = e.target.closest('.card');
+            if (!card) return;
+            
+            card.classList.remove('over');
+            card.style.opacity = '1';
+            
+            const dropId = card.getAttribute('data-id');
+            if (!dropId || !state.draggedItem || state.draggedItem === dropId) {
+                state.draggedItem = null;
+                return;
+            }
+            
+            const list = getList();
+            const draggedIdx = list.findIndex(i => i.id === state.draggedItem);
+            const dropIdx = list.findIndex(i => i.id === dropId);
+            
+            if (draggedIdx === -1 || dropIdx === -1) {
+                state.draggedItem = null;
+                return;
+            }
+            
+            // Reorder the array
+            const draggedItem = {...list[draggedIdx]}; // Create copy
+            list.splice(draggedIdx, 1);
+            list.splice(dropIdx, 0, draggedItem);
+            
+            // Update lastModified timestamp
+            draggedItem.lastModified = Date.now();
+            
+            saveData();
+            render();
+            
+            state.draggedItem = null;
+            
+            // Haptic feedback for successful drop
+            if (state.hapticsEnabled && navigator.vibrate) {
+                navigator.vibrate([30, 20, 30]);
+            }
+            
+            showToast("✅ Item order updated", "success");
+        }
+
+        function handleTouchStart(e) {
+            if (e.touches.length > 1) return; // Only single touch
+            
+            const card = e.target.closest('.card');
+            if (!card) return;
+            
+            const touch = e.touches[0];
+            state.dragStartY = touch.clientY;
+            state.draggedItem = card.getAttribute('data-id');
+            state.dragStartTime = Date.now();
+            state.dragActive = false;
+            
+            // Prevent default to avoid scrolling while dragging
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function handleTouchMove(e) {
+            if (!state.draggedItem || e.touches.length > 1) return;
+            
+            const touch = e.touches[0];
+            const dragDistance = Math.abs(touch.clientY - state.dragStartY);
+            
+            // Only activate drag after moving 10px or 300ms
+            if (!state.dragActive && (dragDistance > 10 || Date.now() - state.dragStartTime > 300)) {
+                state.dragActive = true;
+                const card = document.querySelector(`.card[data-id="${state.draggedItem}"]`);
+                if (card) {
+                    card.classList.add('dragging');
+                    dragOverlay.style.display = 'block';
+                    
+                    if (state.hapticsEnabled && navigator.vibrate) {
+                        navigator.vibrate(20);
+                    }
+                }
+            }
+            
+            if (state.dragActive) {
+                handleTouchDragOver(e, touch);
+            }
+        }
+
+        function handleTouchDragOver(e, touch) {
+            const cards = Array.from(document.querySelectorAll('.card:not(.dragging)'));
+            
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const isOver = touch.clientY > rect.top && touch.clientY < rect.bottom;
+                
+                if (isOver) {
+                    card.classList.add('over');
+                } else {
+                    card.classList.remove('over');
+                }
+            });
+        }
+
+        function handleTouchEnd(e) {
+            if (state.dragActive) {
+                handleTouchDrop(e);
+            }
+            
+            resetDragState();
+        }
+
+        function handleTouchDrop(e) {
+            const cards = Array.from(document.querySelectorAll('.card.over'));
+            if (cards.length === 0) return;
+            
+            const touch = e.changedTouches[0];
+            let closestCard = null;
+            let closestDistance = Infinity;
+            
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardCenterY = rect.top + rect.height / 2;
+                const distance = Math.abs(touch.clientY - cardCenterY);
+                
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestCard = card;
+                }
+            });
+            
+            if (closestCard) {
+                const dropId = closestCard.getAttribute('data-id');
+                const list = getList();
+                const draggedIdx = list.findIndex(i => i.id === state.draggedItem);
+                const dropIdx = list.findIndex(i => i.id === dropId);
+                
+                if (draggedIdx !== -1 && dropIdx !== -1 && draggedIdx !== dropIdx) {
+                    const draggedItem = {...list[draggedIdx]}; // Create copy
+                    list.splice(draggedIdx, 1);
+                    list.splice(dropIdx, 0, draggedItem);
+                    draggedItem.lastModified = Date.now();
+                    saveData();
+                    render();
+                    
+                    if (state.hapticsEnabled && navigator.vibrate) {
+                        navigator.vibrate([30, 20, 30]);
+                    }
+                    
+                    showToast("✅ Item order updated", "success");
+                }
+            }
+        }
+
+        function resetDragState() {
+            state.draggedItem = null;
+            state.dragActive = false;
+            state.dragStartY = 0;
+            dragOverlay.style.display = 'none';
+            
+            // Remove dragging class from all cards
+            document.querySelectorAll('.card.dragging').forEach(card => {
+                card.classList.remove('dragging');
+            });
+            
+            // Remove over class from all cards
+            document.querySelectorAll('.card.over').forEach(card => {
+                card.classList.remove('over');
+            });
+        }
+
+        // Rendering Functions
+        function render() {
+            const app = document.getElementById('app');
+            if (!app) return;
+            
+            if (!state.user) {
+                renderAuth(app);
+                return;
+            }
+            
+            app.innerHTML = `
+                <header>
+                    <div class="header-container">
+                        ${state.path.length > 0 ? `
+                            <button class="back-btn" onclick="goBack()">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                        ` : state.view === 'home' ? `
+                            <div class="back-btn">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        ` : `
+                            <button class="back-btn" onclick="goHome()">
+                                <i class="fas fa-home"></i>
+                            </button>
+                        `}
+                        <h1 class="page-title">
+                            ${state.path.length ? state.path[state.path.length-1].name : 
+                              state.view === 'home' ? '🏠 Home Tracker Pro' :
+                              state.view === 'search' ? '🔍 Search' :
+                              state.view === 'stats' ? '📊 Statistics' :
+                              state.view === 'settings' ? '⚙️ Settings' : '🏠 Home Tracker Pro'}
+                        </h1>
+                        ${state.path.length > 0 && state.path[state.path.length-1].type === 'item' ? `
+                            <button class="back-btn" onclick="toggleSubItemsView()">
+                                <i class="fas fa-layer-group"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                    
+                    ${state.view === 'home' || state.view === 'search' ? `
+                        <div class="search-container">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="main-search" class="search-input" 
+                                   placeholder="🔍 Search items, rooms, houses..." 
+                                   oninput="handleGlobalSearch(this.value)"
+                                   value="${state.view === 'search' ? state.globalSearchQuery : state.searchQuery}">
+                            <button class="voice-btn" onclick="startVoiceSearch()" id="voice-btn">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    ` : ''}
+                    
+                    ${(state.view === 'search' || state.searchQuery) && (state.view === 'home' || state.view === 'search') ? `
+                        <div class="filter-bar">
+                            <button class="filter-btn ${state.searchFilter === 'all' ? 'active' : ''}" 
+                                    onclick="setSearchFilter('all')">Everything</button>
+                            <button class="filter-btn ${state.searchFilter === 'items' ? 'active' : ''}" 
+                                    onclick="setSearchFilter('items')">📦 Items</button>
+                            <button class="filter-btn ${state.searchFilter === 'rooms' ? 'active' : ''}" 
+                                    onclick="setSearchFilter('rooms')">🏠 Locations</button>
+                            <button class="filter-btn ${state.searchFilter === 'tags' ? 'active' : ''}" 
+                                    onclick="setSearchFilter('tags')">🏷️ Tags</button>
+                        </div>
+                    ` : ''}
+                </header>
+                
+                <main id="main-content">
+                    ${state.view === 'home' ? renderGrid() : ''}
+                    ${state.view === 'search' ? renderSearchResults() : ''}
+                    ${state.view === 'stats' ? renderStats() : ''}
+                    ${state.view === 'settings' ? renderSettings() : ''}
+                </main>
+                
+                ${(state.path.length <= 4 && state.view === 'home') ? `
+                    <button class="fab" onclick="openAdd()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                ` : ''}
+                
+                <nav class="nav-bar">
+                    <button class="nav-item ${state.view === 'home' ? 'active' : ''}" onclick="setView('home')">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-label">Home</span>
+                    </button>
+                    <button class="nav-item ${state.view === 'search' ? 'active' : ''}" onclick="setView('search')">
+                        <i class="fas fa-search"></i>
+                        <span class="nav-label">Search</span>
+                    </button>
+                    <button class="nav-item ${state.view === 'stats' ? 'active' : ''}" onclick="setView('stats')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="nav-label">Stats</span>
+                    </button>
+                    <button class="nav-item ${state.view === 'settings' ? 'active' : ''}" onclick="setView('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-label">Settings</span>
+                    </button>
+                </nav>
+            `;
+            
+            // Set up drag & drop
+            if (state.autoSort === 'none') {
+                setupDragAndDrop();
+            }
+        }
+
+        function renderAuth(app) {
+            app.innerHTML = `
+                <div class="auth-container animate-in">
+                    <div class="house-container">
+                        <div class="h-front">
+                            <div class="h-door">
+                                <div class="h-door-knob"></div>
+                            </div>
+                            <div class="h-window">
+                                <div class="h-window-cross"></div>
+                            </div>
+                        </div>
+                        <div class="h-side"></div>
+                        <div class="h-roof-container">
+                            <div class="h-roof-front"></div>
+                            <div class="h-roof-side"></div>
+                            <div class="h-chimney"></div>
+                            <div class="h-smoke"></div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="login-title">🏠 Home Tracker Pro</h1>
+                    <div class="login-subtitle">v5.0 • Realistic 3D Home Inventory</div>
+                    <p class="app-description">
+                        Track everything in your home with advanced features like QR/barcode scanning, 
+                        voice commands, drag & drop organization, and complete password protection.
+                    </p>
+                    
+                    <div class="app-features">
+                        <span class="feature-badge"><i class="fas fa-qrcode"></i> QR/Barcode</span>
+                        <span class="feature-badge"><i class="fas fa-microphone"></i> Voice Control</span>
+                        <span class="feature-badge"><i class="fas fa-lock"></i> Password Protection</span>
+                        <span class="feature-badge"><i class="fas fa-sync"></i> Cloud Sync</span>
+                    </div>
+                    
+                    <div class="modal animate-in">
+                        <div style="display:flex; gap:8px; margin-bottom:var(--space-4);">
+                            <button class="btn ${state.authMode === 'login' ? 'btn-primary' : 'btn-secondary'}" 
+                                    style="flex:1" onclick="state.authMode='login'; render()">
+                                👤 Login
+                            </button>
+                            <button class="btn ${state.authMode === 'register' ? 'btn-primary' : 'btn-secondary'}" 
+                                    style="flex:1" onclick="state.authMode='register'; render()">
+                                ✨ Register
+                            </button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Username</label>
+                            <input type="text" id="u" class="input-field" placeholder="Choose a unique username" autofocus>
+                        </div>
+                        
+                        <div class="input-group" style="position:relative;">
+                            <label class="input-label">Password</label>
+                            <input type="password" id="p" class="input-field" placeholder="Create a strong password">
+                            <button class="toggle-password" type="button" onclick="togglePasswordVisibility('p')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        ${state.authMode === 'login' ? `
+                            <div class="input-group">
+                                <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; color:var(--text-sub);">
+                                    <input type="checkbox" id="stay-login" ${state.stayLoggedIn ? 'checked' : ''}>
+                                    🔒 Stay logged in for 30 days
+                                </label>
+                            </div>
+                        ` : ''}
+                        
+                        <button class="btn btn-primary" onclick="auth()">
+                            ${state.authMode === 'login' ? '<i class="fas fa-sign-in-alt"></i> Login to Account' : '<i class="fas fa-user-plus"></i> Create Account'}
+                        </button>
+                    </div>
+                    
+                    <div class="version-label">🏠 Home Tracker Pro • ${state.version}</div>
+                </div>
+            `;
+        }
+
+        function renderGrid() {
+            const items = getList();
+            const currentLevel = state.path.length;
+            
+            if (!items.length) {
+                const levelNames = ['houses', 'rooms', 'furniture pieces', 'drawers', 'items', 'sub-items'];
+                const levelName = levelNames[currentLevel] || 'items';
+                const addItemText = currentLevel === 0 ? 'house' : levelNames[currentLevel].split(' ')[0];
+                
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            ${getIcon(currentLevel)}
+                        </div>
+                        <h2 class="empty-title">No ${levelName} found</h2>
+                        <p class="empty-description">
+                            ${currentLevel === 0 ? 
+                                "✨ Get started by adding your first house!" : 
+                                `✨ Add your first ${addItemText} to this location.`
+                            }
+                        </p>
+                    </div>
+                `;
+            }
+            
+            // Apply sorting based on settings
+            let sortedItems = [...items];
+            
+            if (state.autoSort === 'alpha') {
+                sortedItems.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (state.autoSort === 'recentUsed') {
+                sortedItems.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0));
+            } else if (state.autoSort === 'recentCreated') {
+                sortedItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            }
+            
+            return `
+                <div class="grid">
+                    ${sortedItems.map(item => {
+                        const isLocked = !!item.lock;
+                        const itemLevel = currentLevel + 1;
+                        
+                        return `
+                            <div class="card ${isLocked ? 'locked' : ''}" 
+                                 data-id="${item.id}"
+                                 data-level="${itemLevel}"
+                                 onclick="checkLock('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${isLocked ? item.lock : ''}')">
+                                <div class="card-options" onclick="event.stopPropagation(); showOptions('${item.id}', '${item.name}', '${isLocked ? '1' : '0'}')">
+                                    •••
+                                </div>
+                                
+                                <div class="card-icon">
+                                    ${item.image ? `
+                                        <img src="${item.image}" class="card-img" alt="${item.name}">
+                                    ` : `
+                                        ${getIcon(itemLevel)}
+                                    `}
+                                </div>
+                                
+                                <div class="card-title">${item.name}</div>
+                                
+                                ${state.lastModifiedVisible && item.lastModified ? `
+                                    <div class="card-subtitle">
+                                        📅 ${new Date(item.lastModified).toLocaleDateString()}
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="card-meta">
+                                    ${item.quantity && item.quantity > 1 ? `
+                                        <span>📦 ${item.quantity}x</span>
+                                    ` : ''}
+                                    
+                                    ${state.priceVisible && item.price ? `
+                                        <span>💰 $${parseFloat(item.price).toFixed(2)}</span>
+                                    ` : ''}
+                                </div>
+                                
+                                ${state.categoryTagsVisible && item.tags && item.tags.length ? `
+                                    <div class="tag-container">
+                                        ${item.tags.map(tag => `
+                                            <span class="tag ${tag.toLowerCase()}">${tag}</span>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderSearchResults() {
+            const query = (state.view === 'search' ? state.globalSearchQuery : state.searchQuery).toLowerCase();
+            
+            if (!query) {
+                return renderSearchHistory();
+            }
+            
+            // Perform search
+            let results = [];
+            
+            function searchItems(items, path = []) {
+                items.forEach(item => {
+                    const itemType = getType(path.length);
+                    const currentPath = [...path, {
+                        id: item.id,
+                        name: item.name,
+                        type: itemType,
+                        lock: item.lock
+                    }];
+                    
+                    // Check if item matches filter criteria
+                    let matchesFilter = true;
+                    
+                    if (state.searchFilter === 'items') {
+                        matchesFilter = (itemType === 'item' || itemType === 'subitem');
+                    } else if (state.searchFilter === 'rooms') {
+                        matchesFilter = (itemType === 'house' || itemType === 'room' || itemType === 'furniture' || itemType === 'drawer');
+                    } else if (state.searchFilter === 'tags') {
+                        matchesFilter = item.tags && item.tags.some(tag => 
+                            tag.toLowerCase().includes(query)
+                        );
+                    }
+                    
+                    // Check if item name matches search query
+                    const nameMatch = item.name.toLowerCase().includes(query);
+                    const tagMatch = item.tags && item.tags.some(tag => 
+                        tag.toLowerCase().includes(query)
+                    );
+                    
+                    if ((nameMatch || tagMatch) && matchesFilter) {
+                        results.push({
+                            item: item,
+                            path: currentPath
+                        });
+                    }
+                    
+                    // Search nested items
+                    ['rooms', 'furniture', 'drawers', 'items', 'subItems'].forEach(key => {
+                        if (item[key] && item[key].length) {
+                            searchItems(item[key], currentPath);
+                        }
+                    });
+                });
+            }
+            
+            searchItems(state.houses);
+            
+            // Sort results alphabetically
+            results.sort((a, b) => a.item.name.localeCompare(b.item.name));
+            
+            if (results.length === 0) {
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon">🤷</div>
+                        <h2 class="empty-title">No Results Found</h2>
+                        <p class="empty-description">
+                            Try a different search term or check your spelling.
+                        </p>
+                        <button class="btn btn-primary" style="max-width:200px; margin: 0 auto;" onclick="state.searchQuery=''; render()">
+                            <i class="fas fa-times"></i> Clear Search
+                        </button>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div style="padding:var(--space-3);">
+                    <h3 style="margin-bottom:var(--space-3); font-weight:600;">
+                        Found ${results.length} result${results.length !== 1 ? 's' : ''}
+                    </h3>
+                    
+                    ${results.map(result => {
+                        const item = result.item;
+                        const path = result.path;
+                        
+                        return `
+                            <div class="card" style="text-align:left; padding:var(--space-3); margin-bottom:var(--space-3); cursor:pointer;" 
+                                 onclick="jumpToPath('${JSON.stringify(path).replace(/"/g, '&quot;')}')">
+                                <div style="display:flex; align-items:center; gap:var(--space-2); margin-bottom:var(--space-1);">
+                                    <div style="font-size:1.2rem;">${getIcon(path.length - 1)}</div>
+                                    <div style="font-weight:600; font-size:1.05rem;">
+                                        ${item.name} ${item.lock ? '🔒' : ''}
+                                    </div>
+                                </div>
+                                
+                                <div style="font-size:0.85rem; color:var(--text-sub);">
+                                    ${path.map(p => p.name).join(' > ')}
+                                </div>
+                                
+                                <div style="display:flex; gap:var(--space-3); margin-top:var(--space-2); font-size:0.85rem;">
+                                    ${item.quantity && item.quantity > 1 ? `
+                                        <span>📦 ${item.quantity}x</span>
+                                    ` : ''}
+                                    
+                                    ${state.priceVisible && item.price ? `
+                                        <span>💰 $${parseFloat(item.price).toFixed(2)}</span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderSearchHistory() {
+            if (!state.searchHistory.length) {
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <h2 class="empty-title">Search Your Inventory</h2>
+                        <p class="empty-description">
+                            Type in the search bar to find items, rooms, or houses in your inventory.
+                        </p>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div style="padding:var(--space-3);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-4);">
+                        <h3 style="font-weight:600;">Recent Searches</h3>
+                        <button class="btn-icon" onclick="clearSearchHistory()" title="Clear history">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    
+                    ${state.searchHistory.map(q => `
+                        <div class="card" style="padding:var(--space-3); margin-bottom:var(--space-2); text-align:left; cursor:pointer;" 
+                             onclick="document.getElementById('main-search').value='${q}'; handleGlobalSearch('${q}')">
+                            <div style="display:flex; align-items:center; gap:var(--space-2);">
+                                <i class="fas fa-history" style="color:var(--primary);"></i>
+                                <div style="font-weight:500;">${q}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderStats() {
+            let totalItems = 0;
+            let totalValue = 0;
+            let lockedCount = 0;
+            let housesCount = 0;
+            let roomsCount = 0;
+            
+            function countItems(items) {
+                items.forEach(item => {
+                    if (item.lock) lockedCount++;
+                    
+                    if (item.rooms && item.rooms.length) {
+                        housesCount++;
+                        countItems(item.rooms);
+                    } else if (item.furniture && item.furniture.length) {
+                        roomsCount++;
+                        countItems(item.furniture);
+                    } else if (item.drawers && item.drawers.length) {
+                        countItems(item.drawers);
+                    } else if (item.items && item.items.length) {
+                        countItems(item.items);
+                    } else if (item.subItems && item.subItems.length) {
+                        countItems(item.subItems);
+                    } else {
+                        // This is a leaf item
+                        totalItems++;
+                        if (item.price) {
+                            totalValue += (item.price * (item.quantity || 1));
+                        }
+                    }
+                });
+            }
+            
+            countItems(state.houses);
+            
+            return `
+                <div style="padding:var(--space-3);">
+                    <h2 style="margin-bottom:var(--space-6); text-align:center; font-weight:700;">📊 Inventory Statistics</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🏠</div>
+                            <div class="stat-value">${housesCount}</div>
+                            <div class="stat-label">Houses</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">🚪</div>
+                            <div class="stat-value">${roomsCount}</div>
+                            <div class="stat-label">Rooms</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-value">${totalItems}</div>
+                            <div class="stat-label">Total Items</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">🔒</div>
+                            <div class="stat-value">${lockedCount}</div>
+                            <div class="stat-label">Locked Areas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" style="margin-bottom:var(--space-5);">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value">$${totalValue.toFixed(2)}</div>
+                        <div class="stat-label">Estimated Value</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSettings() {
+            return `
+                <div style="padding:var(--space-3);">
+                    <h2 style="margin-bottom:var(--space-6); text-align:center; font-weight:700;">⚙️ Settings</h2>
+                    
+                    <div class="settings-section">
+                        <h3 class="settings-title">
+                            <i class="fas fa-display"></i> Display Settings
+                        </h3>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Dark Mode</span>
+                                <label class="toggle">
+                                    <input type="checkbox" id="dark-mode-toggle" ${state.darkMode ? 'checked' : ''} onchange="toggleDarkMode(this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="settings-description">Switch to dark theme for better visibility in low light</p>
+                        </div>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Compact Mode</span>
+                                <label class="toggle">
+                                    <input type="checkbox" id="compact-mode-toggle" ${state.compactMode ? 'checked' : ''} onchange="toggleCompactMode(this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="settings-description">Show more items per screen with smaller cards</p>
+                        </div>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Haptic Feedback</span>
+                                <label class="toggle">
+                                    <input type="checkbox" ${state.hapticsEnabled ? 'checked' : ''} onchange="state.hapticsEnabled=this.checked; saveData()">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="settings-description">Vibration feedback for interactions (if supported)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3 class="settings-title">
+                            <i class="fas fa-sliders-h"></i> Content Settings
+                        </h3>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Show Last Modified</span>
+                                <label class="toggle">
+                                    <input type="checkbox" ${state.lastModifiedVisible ? 'checked' : ''} onchange="state.lastModifiedVisible=this.checked; saveData(); render()">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="settings-description">Display last modified dates on items</p>
+                        </div>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Show Category Tags</span>
+                                <label class="toggle">
+                                    <input type="checkbox" ${state.categoryTagsVisible ? 'checked' : ''} onchange="state.categoryTagsVisible=this.checked; saveData(); render()">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="settings-description">Show tags like "fragile", "valuable", etc. on items</p>
+                        </div>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Show Prices</span>
+                                <label class="toggle">
+                                    <input type="checkbox" ${state.priceVisible ? 'checked' : ''} onchange="state.priceVisible=this.checked; saveData(); render()">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="settings-description">Display prices on items</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3 class="settings-title">
+                            <i class="fas fa-sort"></i> Sorting
+                        </h3>
+                        
+                        <div class="settings-item">
+                            <div class="settings-row">
+                                <span class="settings-label">Sort Method</span>
+                            </div>
+                            <select onchange="state.autoSort=this.value; saveData(); render()" 
+                                    style="width:100%; padding:var(--space-2); margin:var(--space-1) 0; border-radius:var(--radius-md); border:1px solid var(--border-normal); background:var(--input-bg);">
+                                <option value="none" ${state.autoSort==='none'?'selected':''}>Manual (Drag & Drop)</option>
+                                <option value="alpha" ${state.autoSort==='alpha'?'selected':''}>Alphabetical</option>
+                                <option value="recentUsed" ${state.autoSort==='recentUsed'?'selected':''}>Most Recently Used</option>
+                                <option value="recentCreated" ${state.autoSort==='recentCreated'?'selected':''}>Most Recently Created</option>
+                            </select>
+                            <p class="settings-description">How items should be ordered in lists</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3 class="settings-title">
+                            <i class="fas fa-cog"></i> Advanced Settings
+                        </h3>
+                        
+                        <div class="settings-item">
+                            <button class="btn btn-danger" onclick="clearAllData()">
+                                <i class="fas fa-trash"></i> Clear All Data
+                            </button>
+                            <p class="settings-description" style="margin-top:var(--space-2);">
+                                Reset your entire inventory. This cannot be undone.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event Handlers
+        function handleGlobalSearch(val) {
+            if (state.view === 'search') {
+                state.globalSearchQuery = val;
+            } else {
+                state.searchQuery = val;
+            }
+            
+            // Save to search history if not empty
+            if (val.trim() && !state.searchHistory.includes(val)) {
+                state.searchHistory.unshift(val);
+                if (state.searchHistory.length > 20) state.searchHistory.pop();
+                saveData();
+            }
+            
+            // Re-render search results
+            const content = document.getElementById('main-content');
+            if (content) {
+                content.innerHTML = renderSearchResults();
+            }
+        }
+
+        function setSearchFilter(filter) {
+            state.searchFilter = filter;
+            render();
+        }
+
+        function openAdd() {
+            const level = state.path.length;
+            const levelNames = ['house', 'room', 'furniture', 'drawer', 'item', 'sub-item'];
+            const noun = levelNames[level].charAt(0).toUpperCase() + levelNames[level].slice(1);
+            
+            const html = `
+                <div class="modal-overlay" onclick="if(event.target.className==='modal-overlay') this.remove()">
+                    <div class="modal animate-in">
+                        <div class="modal-header">
+                            <h2 class="modal-title"><i class="fas fa-plus"></i> Add ${noun}</h2>
+                            <button class="modal-close" onclick="document.querySelector('.modal-overlay').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Name</label>
+                            <input type="text" id="nn" class="input-field" placeholder="Enter name" autofocus>
+                        </div>
+                        
+                        <div class="input-group" style="position:relative;">
+                            <label class="input-label">Lock Password (optional)</label>
+                            <input type="password" id="nl" class="input-field" placeholder="Leave blank for no lock">
+                            <button class="toggle-password" type="button" onclick="togglePasswordVisibility('nl')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        ${(level === 4 || level === 5) ? `
+                            <div class="input-group">
+                                <label class="input-label">Quantity (optional)</label>
+                                <input type="number" id="qty" class="input-field" placeholder="1" min="1" value="1">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Price (optional)</label>
+                                <input type="number" id="price" class="input-field" placeholder="0.00" step="0.01">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Tags (optional)</label>
+                                <input type="text" id="tags" class="input-field" placeholder="fragile, valuable, tools">
+                                <p style="font-size:0.8rem; color:var(--text-sub); margin-top:var(--space-1);">
+                                    Separate tags with commas
+                                </p>
+                            </div>
+                        ` : ''}
+                        
+                        <button class="btn btn-primary" onclick="confirmAdd()">
+                            <i class="fas fa-check"></i> Create ${noun}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', html);
+        }
+
+        function confirmAdd() {
+            const nameInput = document.getElementById('nn');
+            const lockInput = document.getElementById('nl');
+            const qtyInput = document.getElementById('qty');
+            const priceInput = document.getElementById('price');
+            const tagsInput = document.getElementById('tags');
+            
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast("❌ Name is required", "error");
+                nameInput.focus();
+                return;
+            }
+            
+            // Check for duplicate names at current level
+            const currentList = getList();
+            if (currentList.some(item => item.name.toLowerCase() === name.toLowerCase())) {
+                showToast("❌ An item with this name already exists!", "error");
+                nameInput.focus();
+                return;
+            }
+            
+            const lock = lockInput ? lockInput.value : '';
+            const quantity = qtyInput ? parseInt(qtyInput.value) || 1 : undefined;
+            const price = priceInput ? parseFloat(priceInput.value) || undefined : undefined;
+            const tags = tagsInput && tagsInput.value ? 
+                tagsInput.value.split(',').map(t => t.trim()).filter(t => t) : undefined;
+            
+            const newItem = {
+                id: Date.now().toString(),
+                name: name,
+                lock: lock || undefined,
+                rooms: level === 0 ? [] : undefined,
+                furniture: level === 1 ? [] : undefined,
+                drawers: level === 2 ? [] : undefined,
+                items: level === 3 ? [] : undefined,
+                subItems: level === 4 ? [] : undefined,
+                image: state.tempPhoto,
+                createdAt: Date.now(),
+                lastModified: Date.now()
+            };
+            
+            if (level < 1) newItem.rooms = [];
+            if (level < 2) newItem.furniture = [];
+            if (level < 3) newItem.drawers = [];
+            if (level < 4) newItem.items = [];
+            if (level < 5) newItem.subItems = [];
+            
+            if (quantity !== undefined) newItem.quantity = quantity;
+            if (price !== undefined) newItem.price = price;
+            if (tags) newItem.tags = tags;
+            
+            currentList.push(newItem);
+            state.tempPhoto = null;
+            saveData();
+            
+            document.querySelector('.modal-overlay').remove();
+            render();
+            showToast(`✅ ${name} added successfully!`, "success");
+        }
+
+        function openEdit(id) {
+            const item = getList().find(x => x.id === id);
+            if (!item) return;
+            
+            const level = state.path.length;
+            const levelNames = ['house', 'room', 'furniture', 'drawer', 'item', 'sub-item'];
+            const noun = levelNames[level].charAt(0).toUpperCase() + levelNames[level].slice(1);
+            
+            const html = `
+                <div class="modal-overlay" onclick="if(event.target.className==='modal-overlay') this.remove()">
+                    <div class="modal animate-in">
+                        <div class="modal-header">
+                            <h2 class="modal-title"><i class="fas fa-edit"></i> Edit ${noun}</h2>
+                            <button class="modal-close" onclick="document.querySelector('.modal-overlay').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Name</label>
+                            <input type="text" id="nn" class="input-field" value="${item.name}" autofocus>
+                        </div>
+                        
+                        <div class="input-group" style="position:relative;">
+                            <label class="input-label">Lock Password</label>
+                            <input type="password" id="nl" class="input-field" placeholder="Leave blank to remove lock" value="${item.lock || ''}">
+                            <button class="toggle-password" type="button" onclick="togglePasswordVisibility('nl')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        ${(level === 4 || level === 5) ? `
+                            <div class="input-group">
+                                <label class="input-label">Quantity</label>
+                                <input type="number" id="qty" class="input-field" min="1" value="${item.quantity || 1}">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Price</label>
+                                <input type="number" id="price" class="input-field" step="0.01" value="${item.price || ''}">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Tags</label>
+                                <input type="text" id="tags" class="input-field" value="${item.tags ? item.tags.join(', ') : ''}">
+                            </div>
+                        ` : ''}
+                        
+                        <div class="btn-group">
+                            <button class="btn btn-secondary" onclick="duplicateItem('${id}')">
+                                <i class="fas fa-copy"></i> Duplicate
+                            </button>
+                            <button class="btn btn-secondary" onclick="generateQRForItem('${id}')">
+                                <i class="fas fa-qrcode"></i> QR Code
+                            </button>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="confirmEdit('${id}')">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        
+                        <button class="btn btn-danger" style="margin-top:var(--space-3);" onclick="deleteItem('${id}')">
+                            <i class="fas fa-trash"></i> Delete ${noun}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', html);
+        }
+
+        function confirmEdit(id) {
+            const item = getList().find(x => x.id === id);
+            if (!item) return;
+            
+            const nameInput = document.getElementById('nn');
+            const lockInput = document.getElementById('nl');
+            const qtyInput = document.getElementById('qty');
+            const priceInput = document.getElementById('price');
+            const tagsInput = document.getElementById('tags');
+            
+            const newName = nameInput.value.trim();
+            if (!newName) {
+                showToast("❌ Name is required", "error");
+                nameInput.focus();
+                return;
+            }
+            
+            // Check for duplicate names (excluding current item)
+            const currentList = getList();
+            const otherItems = currentList.filter(x => x.id !== id);
+            if (otherItems.some(i => i.name.toLowerCase() === newName.toLowerCase())) {
+                showToast("❌ An item with this name already exists!", "error");
+                nameInput.focus();
+                return;
+            }
+            
+            const newLock = lockInput ? lockInput.value : '';
+            const newQty = qtyInput ? parseInt(qtyInput.value) || 1 : undefined;
+            const newPrice = priceInput ? parseFloat(priceInput.value) || undefined : undefined;
+            const newTags = tagsInput && tagsInput.value ? 
+                tagsInput.value.split(',').map(t => t.trim()).filter(t => t) : undefined;
+            
+            item.name = newName;
+            item.lock = newLock || undefined;
+            
+            if (newQty !== undefined) item.quantity = newQty;
+            else delete item.quantity;
+            
+            if (newPrice !== undefined) item.price = newPrice;
+            else delete item.price;
+            
+            if (newTags) item.tags = newTags;
+            else delete item.tags;
+            
+            item.lastModified = Date.now();
+            saveData();
+            
+            document.querySelector('.modal-overlay').remove();
+            render();
+            showToast("✅ Changes saved successfully!", "success");
+        }
+
+        function duplicateItem(id) {
+            const list = getList();
+            const original = list.find(x => x.id === id);
+            if (!original) return;
+            
+            const clone = JSON.parse(JSON.stringify(original));
+            clone.id = Date.now().toString();
+            clone.name = `${original.name} (Copy)`;
+            clone.createdAt = Date.now();
+            clone.lastModified = Date.now();
+            
+            list.push(clone);
+            saveData();
+            
+            document.querySelector('.modal-overlay').remove();
+            render();
+            showToast("✅ Item duplicated successfully!", "success");
+        }
+
+        function deleteItem(id) {
+            if (!confirm("⚠️ Are you sure you want to delete this item? This cannot be undone.")) return;
+            
+            const list = getList();
+            const index = list.findIndex(x => x.id === id);
+            if (index === -1) return;
+            
+            list.splice(index, 1);
+            saveData();
+            
+            document.querySelector('.modal-overlay').remove();
+            render();
+            showToast("✅ Item deleted successfully!", "success");
+        }
+
+        function clearSearchHistory() {
+            if (!confirm("🧹 Clear all search history? This cannot be undone.")) return;
+            
+            state.searchHistory = [];
+            saveData();
+            render();
+            showToast("✅ Search history cleared", "success");
+        }
+
+        function clearAllData() {
+            if (!confirm("⚠️ This will delete ALL your data permanently. Are you sure?")) return;
+            
+            state.houses = [];
+            saveData();
+            render();
+            showToast("✅ All data has been cleared", "success");
+        }
+
+        function toggleDarkMode(enabled) {
+            state.darkMode = enabled;
+            document.body.classList.toggle('dark-mode', enabled);
+            saveData();
+        }
+
+        function toggleCompactMode(enabled) {
+            state.compactMode = enabled;
+            document.body.classList.toggle('compact-mode', enabled);
+            saveData();
+        }
+
+        function auth() {
+            const username = document.getElementById('u').value.toLowerCase().trim();
+            const password = document.getElementById('p').value;
+            const stayLoggedIn = document.getElementById('stay-login')?.checked || false;
+            
+            if (!username || !password) {
+                showToast("❌ Please enter username and password", "error");
+                return;
+            }
+            
+            const registry = getRegistry();
+            
+            if (state.authMode === 'register') {
+                // Check for duplicate username
+                if (registry[username]) {
+                    showToast("❌ Username already taken!", "error");
+                    return;
+                }
+                
+                registry[username] = password;
+                saveRegistry(registry);
+                
+                showToast("✅ Account created successfully! Please login.", "success");
+                state.authMode = 'login';
+                render();
+            } else {
+                // Login mode
+                if (registry[username] !== password) {
+                    showToast("❌ Invalid username or password", "error");
+                    return;
+                }
+                
+                state.user = username;
+                state.stayLoggedIn = stayLoggedIn;
+                loadData();
+                render();
+                showToast(`👋 Welcome back, ${username}!`, "success");
+            }
+        }
+
+        function jumpToPath(pathStr) {
+            const path = JSON.parse(pathStr);
+            
+            // Check for locks along the path
+            for (const step of path) {
+                if (step.lock) {
+                    const item = findItemById(state.houses, step.id);
+                    if (item) {
+                        showPasswordModal(item, () => {
+                            state.path = path.slice(0, -1);
+                            state.view = 'home';
+                            state.searchQuery = '';
+                            state.globalSearchQuery = '';
+                            render();
+                        });
+                        return;
+                    }
+                }
+            }
+            
+            // No locks, navigate directly
+            state.path = path.slice(0, -1);
+            state.view = 'home';
+            state.searchQuery = '';
+            state.globalSearchQuery = '';
+            render();
+        }
+
+        function goBack() {
+            if (state.path.length > 0) {
+                state.path.pop();
+                render();
+            }
+        }
+
+        function toggleSubItemsView() {
+            const last = state.path[state.path.length - 1];
+            if (last.type === 'item') {
+                // Push into sub-items
+                state.path.push({...last, type: 'subitem'});
+            } else if (last.type === 'subitem') {
+                // Pop back to item
+                state.path.pop();
+            }
+            render();
+        }
+
+        function setView(view) {
+            state.view = view;
+            state.searchQuery = '';
+            state.globalSearchQuery = '';
+            render();
+        }
+
+        function startVoiceSearch() {
+            showToast("🎤 Voice search feature coming soon in future updates!", "info");
+        }
+
+        function showOptions(id, name, isLocked) {
+            const modalHTML = `
+                <div class="modal-overlay" id="options-modal" onclick="this.remove()">
+                    <div class="modal animate-in" style="max-width: 320px;">
+                        <div class="modal-header">
+                            <h2 class="modal-title">🔧 ${name}</h2>
+                            <button class="modal-close" onclick="document.getElementById('options-modal').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div style="display:grid; gap:var(--space-2);">
+                            <button class="btn btn-secondary" onclick="openEdit('${id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-secondary" onclick="generateQRForItem('${id}')">
+                                <i class="fas fa-qrcode"></i> QR Code
+                            </button>
+                            ${isLocked === '0' ? `
+                                <button class="btn btn-secondary" onclick="toggleLockItem('${id}', true)">
+                                    <i class="fas fa-lock"></i> Add Lock
+                                </button>
+                            ` : `
+                                <button class="btn btn-secondary" onclick="toggleLockItem('${id}', false)">
+                                    <i class="fas fa-lock-open"></i> Remove Lock
+                                </button>
+                            `}
+                            <button class="btn btn-danger" onclick="deleteItem('${id}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function toggleLockItem(id, addLock) {
+            const item = findItemById(state.houses, id);
+            if (!item) return;
+            
+            if (addLock) {
+                const modalHTML = `
+                    <div class="modal-overlay" id="lock-modal" onclick="this.remove()">
+                        <div class="modal animate-in">
+                            <div class="modal-header">
+                                <h2 class="modal-title">🔒 Add Password Lock</h2>
+                                <button class="modal-close" onclick="document.getElementById('lock-modal').remove()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Password</label>
+                                <div class="input-field" style="position:relative;">
+                                    <input type="password" id="lock-password" class="input-field" placeholder="Enter password">
+                                    <button class="toggle-password" type="button" onclick="togglePasswordVisibility('lock-password')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Confirm Password</label>
+                                <div class="input-field" style="position:relative;">
+                                    <input type="password" id="lock-password-confirm" class="input-field" placeholder="Confirm password">
+                                    <button class="toggle-password" type="button" onclick="togglePasswordVisibility('lock-password-confirm')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" onclick="setLockPassword('${id}')">
+                                <i class="fas fa-lock"></i> Set Password
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+            } else {
+                item.lock = undefined;
+                saveData();
+                document.getElementById('options-modal').remove();
+                showToast(`🔓 Lock removed from ${item.name}`, "success");
+                render();
+            }
+        }
+
+        function setLockPassword(id) {
+            const password = document.getElementById('lock-password').value;
+            const confirmPassword = document.getElementById('lock-password-confirm').value;
+            
+            if (!password || !confirmPassword) {
+                showToast("❌ Please enter and confirm password", "error");
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast("❌ Passwords do not match", "error");
+                return;
+            }
+            
+            if (password.length < 6) {
+                showToast("❌ Password must be at least 6 characters", "error");
+                return;
+            }
+            
+            const item = findItemById(state.houses, id);
+            if (item) {
+                item.lock = password;
+                saveData();
+                document.getElementById('lock-modal').remove();
+                document.getElementById('options-modal').remove();
+                showToast(`✅ Password lock added to ${item.name}`, "success");
+                render();
+            }
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
